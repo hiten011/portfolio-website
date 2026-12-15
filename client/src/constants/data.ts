@@ -2,12 +2,12 @@
 
 export const personalInfo = {
   name: "Hiten Gupta",
-  title: "Junior Software Engineer & CS Student",
+  title: "Junior Software Engineer & CS Graduate",
   email: "hitengupta12345@gmail.com",
   phone: "+61 415 765 047",
   location: "Adelaide, SA",
   bio:
-    "Computer Science student at the University of Adelaide and Junior Software Engineer at Ortomi, where I build embedded firmware for robot companions shipped to 66+ countries. I enjoy full-stack web development, embedded systems, and competitive programming.",
+    "Computer Science graduate from the University of Adelaide and Junior Software Engineer at Ortomi, where I build embedded firmware for robot companions shipped to 66+ countries. I enjoy full-stack web development, embedded systems, and competitive programming.",
   resumeUrl: "/resume.pdf",
 };
 
@@ -186,8 +186,8 @@ export const education = {
   degree: "Bachelor of Computer Science (Advanced)",
   school: "University of Adelaide",
   location: "Adelaide, SA",
-  period: "Expected Graduation: Dec, 2026",
-  gpa: "6.67/7.0",
+  period: "Graduated: Dec, 2026",
+  gpa: "6.5/7.0",
   scholarship: "30% Global Citizens Scholarship",
   coursework: [
     "Web & Database Computing",
