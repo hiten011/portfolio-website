@@ -252,12 +252,11 @@ export const experience = [
     role: "Junior Software Engineer",
     company: "Ortomi",
     location: "Adelaide, SA",
-    period: "Dec 2025 - Present",
+    period: "Mar 2026 - Present",
     responsibilities: [
       "Developing embedded firmware in C/C++ for ESP32-based robot companions, a consumer product shipped to 66+ countries with 5,000+ units sold",
       "Optimized ESP32 Non-Volatile Storage (NVS) data storage logic, achieving a 66x read/write speed improvement",
       "Reduced LittleFS overhead by 500ms through a file caching strategy for frequently accessed files",
-      "Built a QR-code-based diagnostic tool to retrieve and analyze ESP32 core dump backtraces, reducing firmware debugging turnaround time",
       "Diagnosed and resolved firmware issues reported by customers",
       "Added automated firmware tests with GoogleTest, run in CI alongside firmware builds",
       "Worked on a serverless AWS backend (SAM, DynamoDB) and its integration tests",
@@ -265,10 +264,21 @@ export const experience = [
   },
   {
     id: 2,
+    role: "Software Engineer Intern",
+    company: "Ortomi",
+    location: "Adelaide, SA",
+    period: "Dec 2025 - Mar 2026",
+    responsibilities: [
+      "Worked on embedded firmware in C/C++ for ESP32-based robot companions",
+      "Built a QR-code-based diagnostic tool to retrieve and analyze ESP32 core dump backtraces, reducing firmware debugging turnaround time",
+    ],
+  },
+  {
+    id: 3,
     role: "Software Development Intern",
     company: "James Anthony Consulting",
     location: "Adelaide, SA",
-    period: "June 2025 - Nov 2025",
+    period: "Jul 2025 - Oct 2025",
     responsibilities: [
       "Delivered features for two client-facing applications (Slow Tours, TestInvest) using React and Express.js",
       "Identified and resolved responsive UI bugs, improving layout consistency across screen sizes",
