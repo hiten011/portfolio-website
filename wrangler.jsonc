@@ -5,6 +5,8 @@
   "observability": {
     "enabled": true
   },
+  // Workers Builds needs this block to publish a preview for each branch.
+  "previews": {},
   "assets": {
     "directory": "./dist/public",
     "not_found_handling": "404-page"
