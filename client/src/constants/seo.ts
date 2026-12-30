@@ -12,17 +12,17 @@ export const pageMeta: Record<string, { title: string; description: string }> = 
   "/projects": {
     title: "Projects | Hiten Gupta",
     description:
-      "Projects by Hiten Gupta: CatWiz, a 13-level AI prompt injection game, the Cinematch movie recommender, C++ Minesweeper and an investment tracker.",
+      "Projects by Hiten Gupta: the Mr Nuts & Bolts inventory app, SketchVR 3D building models, STM32 robot firmware and the CatWiz AI prompt injection game.",
   },
   "/experience": {
     title: "Experience | Hiten Gupta",
     description:
-      "Hiten Gupta's work experience: ESP32 firmware in C/C++ at Ortomi, and React and Express.js web development at James Anthony Consulting.",
+      "Hiten Gupta's work experience: ESP32 firmware and AWS backend work at Ortomi, and React and Express.js web development at James Anthony Consulting.",
   },
   "/about": {
     title: "About | Hiten Gupta",
     description:
-      "About Hiten Gupta: Computer Science (Advanced) graduate of the University of Adelaide, with skills in C/C++, Python, JavaScript, React and ESP32.",
+      "About Hiten Gupta: Computer Science (Advanced) graduate of the University of Adelaide, with skills in C/C++, TypeScript, Python, React and ESP32.",
   },
   "/contact": {
     title: "Contact | Hiten Gupta",
