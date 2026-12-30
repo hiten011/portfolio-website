@@ -47,6 +47,8 @@ No test suite exists. Type-check with `npm run check`.
 
 **Routing** uses Wouter (not React Router). Routes defined in `App.tsx`: `/`, `/projects`, `/experience`, `/about`, `/contact`, `/resume` (redirects to PDF in new tab).
 
+**Page metadata:** `client/src/constants/seo.ts` holds each route's title and description. `vite-plugin-seo.ts` writes one HTML file per route, `404.html` and `sitemap.xml` at build time. A new route needs an entry in `pageMeta`, or visiting it directly returns a 404 in production.
+
 **Theme system** — custom `ThemeContext` (not next-themes despite it being installed). Persists to `localStorage`, applies `light`/`dark` class on `<html>`. Default is dark.
 
 **Path aliases** configured in `vite.config.ts`:

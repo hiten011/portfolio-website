@@ -1,4 +1,23 @@
-import * as SimpleIcons from "react-icons/si";
+import {
+  SiArduino,
+  SiBootstrap,
+  SiC,
+  SiCplusplus,
+  SiEspressif,
+  SiExpress,
+  SiFlask,
+  SiGit,
+  SiGnubash,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiPlatformio,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiVuedotjs,
+} from "react-icons/si";
 import { DiJava } from "react-icons/di";
 import { IconType } from "react-icons";
 
@@ -7,8 +26,26 @@ interface SkillCardProps {
   icon: string;
 }
 
+// Import icons by name: a wildcard import ships the whole icon set (about 5 MB).
 const iconMap: Record<string, IconType> = {
-  ...SimpleIcons,
+  SiArduino,
+  SiBootstrap,
+  SiC,
+  SiCplusplus,
+  SiEspressif,
+  SiExpress,
+  SiFlask,
+  SiGit,
+  SiGnubash,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiPlatformio,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiVuedotjs,
   DiJava,
 };
 
