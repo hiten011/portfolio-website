@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { MotionConfig } from "framer-motion";
 import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -17,11 +18,22 @@ import NotFound from "@/pages/not-found";
 import { personalInfo } from "./constants/data";
 import { notFoundTitle, pageMeta } from "./constants/seo";
 
-function PageTitle() {
+function PageEffects() {
   const [location] = useLocation();
+
+  const isBackOrForward = useRef(false);
+
+  useEffect(() => {
+    const onPopState = () => { isBackOrForward.current = true; };
+    window.addEventListener("popstate", onPopState, true);
+    return () => window.removeEventListener("popstate", onPopState, true);
+  }, []);
 
   useEffect(() => {
     document.title = pageMeta[location]?.title ?? notFoundTitle;
+    // Links open the new page at the top; back and forward keep the browser's own scroll position.
+    if (!isBackOrForward.current) window.scrollTo(0, 0);
+    isBackOrForward.current = false;
   }, [location]);
 
   return null;
@@ -38,7 +50,7 @@ function Router() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <PageTitle />
+      <PageEffects />
       <Navbar />
       <main className="flex-1">
         <Switch>
@@ -62,7 +74,9 @@ function App() {
       <ThemeProvider>
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <MotionConfig reducedMotion="user">
+            <Router />
+          </MotionConfig>
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>

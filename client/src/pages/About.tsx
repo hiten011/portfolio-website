@@ -63,7 +63,7 @@ export default function About() {
                   <div className="sm:text-right flex-shrink-0">
                     <p className="font-mono text-xs text-muted-foreground">{education.period}</p>
                     <p className="font-display text-2xl font-extrabold text-foreground mt-1">{education.gpa}</p>
-                    <p className="font-mono text-[11px] text-muted-foreground">GPA</p>
+                    <p className="font-mono text-xs text-muted-foreground">GPA</p>
                   </div>
                 </div>
               </div>

@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Download, MapPin, ChevronRight } from "lucide-react";
 import { personalInfo, projects, skillCategories, experience } from "@/constants/data";
 import ProjectCard from "@/components/ProjectCard";
+import OpenSource from "@/components/OpenSource";
 import SkillCard from "@/components/SkillCard";
 import { Link } from "wouter";
 import { useEffect, useRef, useState } from "react";
@@ -17,9 +18,11 @@ function TypingTitle() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const reduceMotion = useReducedMotion();
   const timeout = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
+    if (reduceMotion) return;
     const current = roles[roleIdx];
     if (!deleting && displayed.length < current.length) {
       timeout.current = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
@@ -32,14 +35,15 @@ function TypingTitle() {
       setRoleIdx((i) => (i + 1) % roles.length);
     }
     return () => clearTimeout(timeout.current);
-  }, [displayed, deleting, roleIdx]);
+  }, [displayed, deleting, roleIdx, reduceMotion]);
 
   return (
     <div className="flex items-center gap-1 h-9">
-      <span className="font-mono text-xl md:text-2xl text-primary font-medium">
-        {displayed}
+      <span className="font-mono text-base sm:text-xl md:text-2xl text-primary font-medium">
+        <span className="sr-only">{roles[0]}</span>
+        <span aria-hidden="true">{reduceMotion ? roles[0] : displayed}</span>
       </span>
-      <span className="font-mono text-2xl text-primary cursor-blink">_</span>
+      <span className="font-mono text-lg sm:text-2xl text-primary cursor-blink" aria-hidden="true">_</span>
     </div>
   );
 }
@@ -47,7 +51,7 @@ function TypingTitle() {
 interface StatProps { value: string; label: string }
 function Stat({ value, label }: StatProps) {
   return (
-    <div className="text-center">
+    <div className="sm:text-center">
       <div className="font-display text-3xl md:text-4xl font-extrabold text-foreground">{value}</div>
       <div className="font-mono text-xs text-muted-foreground mt-1 uppercase tracking-widest">{label}</div>
     </div>
@@ -67,7 +71,7 @@ export default function Home() {
     <div className="min-h-screen">
 
       {/* ── Hero ── */}
-      <section className="relative min-h-[92vh] flex flex-col justify-center overflow-hidden">
+      <section className="relative min-h-[92svh] flex flex-col justify-center overflow-hidden">
 
         {/* Dot grid background */}
         <div className="absolute inset-0 dot-grid opacity-30" />
@@ -76,7 +80,7 @@ export default function Home() {
         <div className="absolute top-1/4 right-1/4 w-72 h-72 rounded-full bg-primary/8 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-1/3 left-1/5 w-56 h-56 rounded-full bg-primary/5 blur-[80px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -119,16 +123,17 @@ export default function Home() {
 
             {/* CTAs */}
             <motion.div variants={fadeUp} custom={4} className="flex flex-col sm:flex-row gap-3">
-              <Link href="/projects">
-                <a className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity duration-200">
-                  View Projects
-                  <ArrowRight className="h-4 w-4" />
-                </a>
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity duration-200"
+              >
+                View Projects
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href={personalInfo.resumeUrl}
                 download
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground font-semibold text-sm hover:bg-accent hover:border-primary/40 transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg border border-border text-foreground font-semibold text-sm hover:bg-accent hover:border-primary/40 transition-all duration-200"
               >
                 <Download className="h-4 w-4" />
                 Resume
@@ -141,7 +146,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-16 flex flex-wrap justify-start gap-10 md:gap-16 border-t border-border pt-10"
+            className="mt-16 grid grid-cols-2 sm:flex gap-x-6 gap-y-10 sm:gap-10 md:gap-16 border-t border-border pt-10"
           >
             <Stat value="66+" label="Countries shipped" />
             <Stat value="5k+" label="Units sold" />
@@ -151,7 +156,7 @@ export default function Home() {
         </div>
 
         {/* Section index label */}
-        <div className="absolute bottom-6 right-6 font-mono text-xs text-muted-foreground/40 select-none">
+        <div className="absolute bottom-6 right-6 font-mono text-xs text-muted-foreground/40 select-none" aria-hidden="true">
           01 / INTRO
         </div>
       </section>
@@ -180,11 +185,12 @@ export default function Home() {
                 </p>
                 <p className="text-primary font-semibold text-lg mb-4">{latestExp.company}</p>
                 <p className="font-mono text-xs text-muted-foreground mb-6">{latestExp.period} · {latestExp.location}</p>
-                <Link href="/experience">
-                  <a className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-200">
-                    Full experience
-                    <ChevronRight className="h-4 w-4" />
-                  </a>
+                <Link
+                  href="/experience"
+                  className="inline-flex items-center gap-2 min-h-11 text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
+                >
+                  Full experience
+                  <ChevronRight className="h-4 w-4" />
                 </Link>
               </div>
               <div className="space-y-3">
@@ -217,11 +223,12 @@ export default function Home() {
                   Selected Work
                 </h2>
               </div>
-              <Link href="/projects">
-                <a className="hidden sm:inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors duration-200">
-                  All projects
-                  <ChevronRight className="h-4 w-4" />
-                </a>
+              <Link
+                href="/projects"
+                className="hidden sm:inline-flex items-center gap-1.5 min-h-11 text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
+              >
+                All projects
+                <ChevronRight className="h-4 w-4" />
               </Link>
             </div>
 
@@ -247,15 +254,18 @@ export default function Home() {
             </div>
 
             <div className="mt-8 sm:hidden text-center">
-              <Link href="/projects">
-                <a className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors duration-200">
-                  All projects <ChevronRight className="h-4 w-4" />
-                </a>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 min-h-11 text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
+              >
+                All projects <ChevronRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
+
+      <OpenSource />
 
       {/* ── Skills ── */}
       <section className="py-16 md:py-20 border-t border-border/40">
@@ -267,7 +277,7 @@ export default function Home() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center gap-2 mb-10">
-              <span className="font-mono text-xs text-primary">04</span>
+              <span className="font-mono text-xs text-primary">05</span>
               <span className="h-px w-6 bg-primary/50" />
               <h2 className="font-display text-sm font-semibold text-muted-foreground uppercase tracking-widest">
                 Skills & Tech
@@ -321,19 +331,20 @@ export default function Home() {
           >
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <span className="font-mono text-xs text-primary">05</span>
+                <span className="font-mono text-xs text-primary">06</span>
                 <span className="h-px w-6 bg-primary/50" />
               </div>
-              <h2 className="font-display text-4xl md:text-5xl font-extrabold text-foreground leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground leading-tight">
                 Let's build<br />
                 <span className="text-primary">something</span> together.
               </h2>
             </div>
-            <Link href="/contact">
-              <a className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity duration-200 whitespace-nowrap">
-                Get in touch
-                <ArrowRight className="h-5 w-5" />
-              </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity duration-200 whitespace-nowrap"
+            >
+              Get in touch
+              <ArrowRight className="h-5 w-5" />
             </Link>
           </motion.div>
         </div>

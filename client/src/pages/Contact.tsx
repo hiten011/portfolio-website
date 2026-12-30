@@ -101,7 +101,7 @@ export default function Contact() {
                       placeholder="Your name"
                       required
                       data-testid="input-name"
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors duration-200"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-base sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors duration-200"
                     />
                   </div>
 
@@ -117,7 +117,7 @@ export default function Contact() {
                       placeholder="your@email.com"
                       required
                       data-testid="input-email"
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors duration-200"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-base sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors duration-200"
                     />
                   </div>
 
@@ -132,7 +132,7 @@ export default function Contact() {
                       rows={5}
                       required
                       data-testid="input-message"
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors duration-200 resize-none"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground text-base sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors duration-200 resize-none"
                     />
                   </div>
 
@@ -172,12 +172,12 @@ export default function Contact() {
                         <Icon className="h-3.5 w-3.5 text-primary" />
                       </div>
                       <div>
-                        <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">{label}</p>
+                        <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">{label}</p>
                         {href ? (
                           <a
                             href={href}
                             data-testid={testId}
-                            className="text-sm text-foreground hover:text-primary transition-colors duration-200"
+                            className="inline-flex items-center min-h-11 text-sm text-foreground hover:text-primary transition-colors duration-200"
                           >
                             {value}
                           </a>
@@ -203,7 +203,7 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-testid={`link-social-${link.name.toLowerCase()}`}
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-accent hover:text-primary text-muted-foreground transition-all duration-200 group"
+                        className="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-accent hover:text-primary text-muted-foreground transition-all duration-200 group"
                       >
                         <Icon className="h-4 w-4 group-hover:text-primary transition-colors" />
                         <span className="text-sm font-medium text-foreground">{link.name}</span>

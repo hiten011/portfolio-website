@@ -34,7 +34,7 @@ export default function ProjectCard({
             <span className="w-2.5 h-2.5 rounded-full bg-border" />
             <span className="w-2.5 h-2.5 rounded-full bg-primary/60" />
           </div>
-          <span className="font-mono text-[11px] text-muted-foreground flex items-center gap-1.5">
+          <span className="font-mono text-xs text-muted-foreground flex items-center gap-1.5">
             <Calendar className="h-3 w-3" />
             {date}
           </span>
@@ -54,7 +54,7 @@ export default function ProjectCard({
             {technologies.map((tech) => (
               <span
                 key={tech}
-                className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-accent text-muted-foreground border border-border/60"
+                className="font-mono text-xs px-2 py-0.5 rounded-md bg-accent text-muted-foreground border border-border/60"
                 data-testid={`badge-tech-${tech.toLowerCase()}`}
               >
                 {tech}
@@ -69,7 +69,7 @@ export default function ProjectCard({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity duration-200"
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 min-h-11 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity duration-200"
                 data-testid="button-live-demo"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export default function ProjectCard({
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-transparent text-foreground text-xs font-semibold hover:bg-accent hover:border-primary/40 transition-all duration-200"
+                className="flex-1 flex items-center justify-center gap-1.5 px-3 min-h-11 rounded-lg border border-border bg-transparent text-foreground text-xs font-semibold hover:bg-accent hover:border-primary/40 transition-all duration-200"
                 data-testid="button-github"
               >
                 <Github className="h-3.5 w-3.5" />

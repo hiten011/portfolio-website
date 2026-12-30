@@ -154,6 +154,16 @@ export const projects = [
   },
 ];
 
+// Shown first in the Open Source section. The rest come from contributions.json (npm run contributions).
+export const featuredRepos = [
+  "MicroControllingProject",
+  "linkedIn-queens",
+  "pacseek",
+  "Trading",
+  "AI-Skills",
+  "smart-course-advisor",
+];
+
 export const experience = [
   {
     id: 1,
