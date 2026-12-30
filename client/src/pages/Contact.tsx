@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Github, Linkedin, Code2, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Github, Linkedin, Code2, BookOpen, Send } from "lucide-react";
 import { personalInfo, socialLinks } from "@/constants/data";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
@@ -9,6 +9,7 @@ const iconMap = {
   github: Github,
   linkedin: Linkedin,
   code: Code2,
+  notes: BookOpen,
 };
 
 const contactItems = [

@@ -27,6 +27,11 @@ export const socialLinks = [
     url: "https://leetcode.com/u/hiten_011/",
     icon: "code",
   },
+  {
+    name: "Study Notes",
+    url: "https://notes.hitengupta.com/",
+    icon: "notes",
+  },
 ];
 
 export const skillCategories = [

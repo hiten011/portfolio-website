@@ -1,4 +1,4 @@
-import { Github, Linkedin, Code2 } from "lucide-react";
+import { Github, Linkedin, Code2, BookOpen } from "lucide-react";
 import { socialLinks } from "@/constants/data";
 import { Link } from "wouter";
 
@@ -6,6 +6,7 @@ const iconMap = {
   github: Github,
   linkedin: Linkedin,
   code: Code2,
+  notes: BookOpen,
 };
 
 export default function Footer() {
