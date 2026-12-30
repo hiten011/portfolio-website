@@ -1,13 +1,8 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, GitFork, GitMerge, Star } from "lucide-react";
-import { featuredRepos } from "@/constants/data";
 import contributions from "@/constants/contributions.json";
 
 type Repo = (typeof contributions.repos)[number];
-
-const featured = featuredRepos.flatMap((name) => contributions.repos.filter((r) => r.name === name));
-const others = contributions.repos.filter((r) => !featuredRepos.includes(r.name));
 
 const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(date).toLocaleDateString("en-AU", { ...options, timeZone: "UTC" });
@@ -52,9 +47,6 @@ function RepoCard({ repo }: { repo: Repo }) {
 }
 
 export default function OpenSource() {
-  const [showAll, setShowAll] = useState(false);
-  const repos = showAll ? [...featured, ...others] : featured;
-
   return (
     <section className="py-16 md:py-20 border-t border-border/40" data-testid="section-open-source">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -98,29 +90,17 @@ export default function OpenSource() {
             </a>
           ))}
 
-          <ul id="repo-list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {repos.map((repo) => (
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {contributions.repos.map((repo) => (
               <li key={repo.name}>
                 <RepoCard repo={repo} />
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => setShowAll(!showAll)}
-              aria-expanded={showAll}
-              aria-controls="repo-list"
-              className="inline-flex items-center justify-center px-6 min-h-11 rounded-lg border border-border text-foreground font-semibold text-sm hover:bg-accent hover:border-primary/40 transition-all duration-200"
-              data-testid="button-show-all-repos"
-            >
-              {showAll ? "Show fewer" : `Show all ${contributions.repos.length} repositories`}
-            </button>
-            <p className="font-mono text-xs text-muted-foreground">
-              Updated {formatDate(contributions.updated, { day: "numeric", month: "short", year: "numeric" })}
-            </p>
-          </div>
+          <p className="mt-8 font-mono text-xs text-muted-foreground">
+            Updated {formatDate(contributions.updated, { day: "numeric", month: "short", year: "numeric" })}
+          </p>
         </motion.div>
       </div>
     </section>

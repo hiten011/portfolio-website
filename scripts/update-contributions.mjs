@@ -6,10 +6,8 @@ import { writeFile } from "node:fs/promises";
 const USER = "hiten011";
 const OUT = new URL("../client/src/constants/contributions.json", import.meta.url);
 
-// The profile README and this site itself.
-const SKIP = new Set(["hiten011", "portfolio-website"]);
-// GitHub's commit search ignores forks, so forks with direct commits are listed by hand.
-const EDITED_FORKS = new Set(["cinematch", "minesweeper2.0", "etl-arduino", "operating-systems-assignment2"]);
+// Only these repositories are shown, in this order. Edit the list, then run the script.
+const SHOWN = ["MicroControllingProject", "linkedIn-queens", "pacseek"];
 
 async function search(kind, q) {
   const items = [];
@@ -51,8 +49,8 @@ const repos = allRepos
     commits: commits.get(r.full_name) ?? 0,
     mergedPrs: prCounts.get(r.full_name) ?? 0,
   }))
-  .filter((r) => !SKIP.has(r.name) && (r.commits || r.mergedPrs || EDITED_FORKS.has(r.name)))
-  .sort((a, b) => b.commits + b.mergedPrs - (a.commits + a.mergedPrs) || a.name.localeCompare(b.name));
+  .filter((r) => SHOWN.includes(r.name))
+  .sort((a, b) => SHOWN.indexOf(a.name) - SHOWN.indexOf(b.name));
 
 const upstreamPrs = mergedPrs.filter((pr) => !repoOf(pr).startsWith(`${USER}/`));
 const upstreamNames = [...new Set(upstreamPrs.map(repoOf))];
@@ -69,7 +67,7 @@ const upstream = upstreamPrs.map((pr) => ({
   mergedAt: pr.pull_request.merged_at.slice(0, 10),
 }));
 
-assert(repos.length > 0, "no repositories found, keeping the old file");
+assert(repos.length === SHOWN.length, "a listed repository is missing or private, keeping the old file");
 assert(repos.every((r) => r.url === `https://github.com/${USER}/${r.name}`), "unexpected repository owner");
 assert(upstream.every((p) => !p.repo.startsWith(`${USER}/`)), "own repository listed as upstream");
 
