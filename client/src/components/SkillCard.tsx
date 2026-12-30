@@ -58,7 +58,7 @@ export default function SkillCard({ name, icon }: SkillCardProps) {
       data-testid={`card-skill-${name.toLowerCase()}`}
     >
       {Icon && (
-        <Icon className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors duration-200 flex-shrink-0" />
+        <Icon aria-hidden="true" className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors duration-200 flex-shrink-0" />
       )}
       <span className="text-sm font-medium text-foreground truncate">{name}</span>
     </div>

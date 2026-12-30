@@ -82,6 +82,10 @@ export default {
           offline: "rgb(156 163 175)",
         },
       },
+      // Orange text needs a darker shade than orange fills to stay readable in light mode.
+      textColor: {
+        primary: { DEFAULT: "hsl(var(--primary-text) / <alpha-value>)" },
+      },
       fontFamily: {
         display: ["var(--font-display)"],
         sans: ["var(--font-sans)"],

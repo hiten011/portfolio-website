@@ -34,6 +34,7 @@ npm run dev        # Start dev server (Express + Vite HMR) on port 5000
 npm run build      # Build: Vite bundles client → dist/public, esbuild bundles server → dist/index.js
 npm run start      # Run production build
 npm run check      # TypeScript type-check (no emit)
+npm run contributions  # Refresh the Open Source section data from GitHub
 npm run db:push    # Push Drizzle schema to Neon PostgreSQL
 ```
 

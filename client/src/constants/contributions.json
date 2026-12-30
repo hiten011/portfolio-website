@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-30",
+  "upstream": [
+    {
+      "repo": "ETLCPP/etl",
+      "stars": 3199,
+      "title": "Fix FreeRTOS.h/semphr.h include paths for ESP-IDF (fixes #1439)",
+      "url": "https://github.com/ETLCPP/etl/pull/1570",
+      "mergedAt": "2026-08-26"
+    }
+  ],
+  "repos": [
+    {
+      "name": "MicroControllingProject",
+      "url": "https://github.com/hiten011/MicroControllingProject",
+      "description": "STM32 firmware that drives a Kobuki robot through a state machine to deliver a parcel",
+      "language": "C",
+      "fork": false,
+      "commits": 131,
+      "mergedPrs": 29
+    },
+    {
+      "name": "linkedIn-queens",
+      "url": "https://github.com/hiten011/linkedIn-queens",
+      "description": "Solves LinkedIn Queens from a screenshot with OpenCV and backtracking (C++)",
+      "language": "C++",
+      "fork": false,
+      "commits": 31,
+      "mergedPrs": 0
+    },
+    {
+      "name": "pacseek",
+      "url": "https://github.com/hiten011/pacseek",
+      "description": "A terminal user interface for searching and installing Arch Linux packages",
+      "language": "Go",
+      "fork": true,
+      "commits": 0,
+      "mergedPrs": 4
+    }
+  ]
+}

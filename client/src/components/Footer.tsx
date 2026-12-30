@@ -17,10 +17,12 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
 
           <div className="flex items-center gap-3">
-            <Link href="/">
-              <a className="font-display text-base font-bold text-foreground tracking-tight">
-                HG
-              </a>
+            <Link
+              href="/"
+              aria-label="HG, home"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 font-display text-base font-bold text-foreground tracking-tight"
+            >
+              HG
             </Link>
             <span className="text-border">·</span>
             <p className="text-sm text-muted-foreground font-mono">
@@ -38,7 +40,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.name}
-                  className="p-2.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent transition-all duration-200"
+                  className="p-3.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent transition-all duration-200"
                   data-testid={`link-${link.name.toLowerCase()}`}
                 >
                   <Icon className="h-4 w-4" />

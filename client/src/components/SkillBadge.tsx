@@ -6,7 +6,7 @@ interface SkillBadgeProps {
 
 export default function SkillBadge({ skill }: SkillBadgeProps) {
   return (
-    <Badge variant="secondary" className="hover-elevate" data-testid={`badge-skill-${skill.toLowerCase()}`}>
+    <Badge variant="secondary" className="hover-elevate whitespace-normal" data-testid={`badge-skill-${skill.toLowerCase()}`}>
       {skill}
     </Badge>
   );
