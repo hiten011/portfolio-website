@@ -27,7 +27,7 @@ export default function Contact() {
     setLoading(true);
 
     emailjs.send(
-      "service_upf8y7o",
+      "service_o4xwiuk",
       "template_l6mvebm",
       { name: formData.name, email: formData.email, message: formData.message, time: new Date().toLocaleString() },
       "wY8zpx2w5xcbe_2n0"
