@@ -150,7 +150,7 @@ export default function Home() {
           >
             <Stat value="66+" label="Countries shipped" />
             <Stat value="5k+" label="Units sold" />
-            <Stat value="2+" label="Years coding" />
+            <Stat value="3+" label="Years coding" />
             <Stat value="6.5" label="GPA / 7.0" />
           </motion.div>
         </div>
